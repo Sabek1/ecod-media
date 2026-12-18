@@ -107,9 +107,7 @@ function attachPlayer(it) {
   if (!v || !it) return;
   const src = it.stream;
   if (/\.m3u8(\?|$)/i.test(src)) {
-    if (v.canPlayType('application/vnd.apple.mpegurl')) {
-      v.src = src;
-    } else if (window.Hls && window.Hls.isSupported()) {
+    if (window.Hls && window.Hls.isSupported()) {
       const hls = new window.Hls({ lowLatencyMode: false });
       hls.loadSource(src);
       hls.attachMedia(v);
