@@ -1,71 +1,48 @@
 {
- "generated": "2026-12-18T21:41:21Z",
+ "generated": "2026-12-18T21:48:07Z",
  "policy": {
-  "movies": "allowlist فقط: أفلام صدرت قبل 1929 (ملكية عامة) بسنة إصدار متحقق منها من مصدر مستقل",
-  "series": "allowlist فاضي: مفيش مسلسلات متحقق من حقوقها",
-  "channels": "allowlist فقط، وكل ستريم على دومين الهيئة الرسمية أو CDN الخاص بها",
-  "embed": "مفيش توثيق embed لأي قناة، فكل القنوات link-only (بلاير الموقع للأفلام بس)"
+  "movies": "قائمة سماح صريحة: كل عنوان له أساس حقوق موثق من مصدر مستقل عن رافع archive، ورابط إثبات في rights_url",
+  "series": "مفيش مسلسلات متحقق من حقوقها، والقسم مخفي من الواجهة",
+  "channels": "قنوات FTA رسمية link-only (مفيش توثيق embed)"
  },
  "movies": [
   {
-   "id": "movie-the-cabinet-of-dr-caligari-1920-by-robert-wiene",
+   "id": "movie-a-bucket-of-blood-1959",
    "type": "movie",
-   "name": "The Cabinet of Dr. Caligari",
-   "year": "1920",
-   "desc": "The Cabinet of Dr. Caligari (1920) by Robert Wiene. PD in USA.",
-   "poster": "https://archive.org/services/img/the-cabinet-of-dr.-caligari-1920-by-robert-wiene",
-   "license": "ملكية عامة — صدر قبل 1929",
+   "name": "A Bucket of Blood",
+   "year": "1959",
+   "desc": "HD 1080p scan of the Roger Corman directed classic A Bucket Of Blood about a bunch of real crazy beatnik murders. This is the best quality scan I've found. This was filmed in only a few days with leftover sets from Diary of a High-School Bride. The same sets were used a few days after this film by Little Shop of Horrors. Personally, I dig this movie. Also known as \"The Death Artist\"",
+   "poster": "https://archive.org/services/img/a-bucket-of-blood-1959",
+   "genres": [
+    "رعب",
+    "كوميدي",
+    "جريمة"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
    "source": "archive.org",
-   "source_url": "https://archive.org/details/the-cabinet-of-dr.-caligari-1920-by-robert-wiene",
-   "stream": "https://archive.org/download/the-cabinet-of-dr.-caligari-1920-by-robert-wiene/The.Cabinet.Of.Dr..Caligari.1920.1080p.BluRay.x264.AAC5.1-%5BYTS.MX%5D.mp4"
+   "source_url": "https://archive.org/details/a-bucket-of-blood-1959",
+   "stream": "https://archive.org/download/a-bucket-of-blood-1959/A%20Bucket%20of%20Blood%20%281959%29.mp4",
+   "decade": "1950"
   },
   {
-   "id": "movie-nosferatusilent",
+   "id": "movie-attack-of-the-giant-leeches-1959-by-bernard-l-kowalski",
    "type": "movie",
-   "name": "Nosferatu",
-   "year": "1922",
-   "desc": "A public domain copy of the 1922 silent film Nosferatu, with the pre-composed music track removed, feel free to utilize this print when composing your own scores.",
-   "poster": "https://archive.org/services/img/NosferatuSilent",
-   "license": "ملكية عامة — صدر قبل 1929",
+   "name": "Attack of the Giant Leeches",
+   "year": "1959",
+   "desc": "Attack of the Giant Leeches (1959) by Bernard L. Kowalski. PD due to lack of copyright renewal.",
+   "poster": "https://archive.org/services/img/attack-of-the-giant-leeches-1959-by-bernard-l.-kowalski",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
    "source": "archive.org",
-   "source_url": "https://archive.org/details/NosferatuSilent",
-   "stream": "https://archive.org/download/NosferatuSilent/Nosferatu%20%28silent%29.ia.mp4"
-  },
-  {
-   "id": "movie-silent-nanook-of-the-north",
-   "type": "movie",
-   "name": "Nanook of the North",
-   "year": "1922",
-   "desc": "",
-   "poster": "https://archive.org/services/img/silent-nanook-of-the-north",
-   "license": "ملكية عامة — صدر قبل 1929",
-   "source": "archive.org",
-   "source_url": "https://archive.org/details/silent-nanook-of-the-north",
-   "stream": "https://archive.org/download/silent-nanook-of-the-north/Nanook%20of%20the%20North.mp4"
-  },
-  {
-   "id": "movie-silent-sherlock-jr",
-   "type": "movie",
-   "name": "Sherlock Jr.",
-   "year": "1924",
-   "desc": "",
-   "poster": "https://archive.org/services/img/silent-sherlock-jr-",
-   "license": "ملكية عامة — صدر قبل 1929",
-   "source": "archive.org",
-   "source_url": "https://archive.org/details/silent-sherlock-jr-",
-   "stream": "https://archive.org/download/silent-sherlock-jr-/Sherlock%20Jr..mp4"
-  },
-  {
-   "id": "movie-the-navigator-1924-by-donald-crisp-and-buster-keaton",
-   "type": "movie",
-   "name": "The Navigator",
-   "year": "1924",
-   "desc": "The Navigator (1924) by Donald Crisp and Buster Keaton",
-   "poster": "https://archive.org/services/img/the-navigator-1924-by-donald-crisp-and-buster-keaton",
-   "license": "ملكية عامة — صدر قبل 1929",
-   "source": "archive.org",
-   "source_url": "https://archive.org/details/the-navigator-1924-by-donald-crisp-and-buster-keaton",
-   "stream": "https://archive.org/download/the-navigator-1924-by-donald-crisp-and-buster-keaton/The.Navigator.1924.1080p.BluRay.x264-%5BYTS.AM%5D.mp4"
+   "source_url": "https://archive.org/details/attack-of-the-giant-leeches-1959-by-bernard-l.-kowalski",
+   "stream": "https://archive.org/download/attack-of-the-giant-leeches-1959-by-bernard-l.-kowalski/Attack.Of.The.Giant.Leeches.1959.1080p.BluRay.x264.AAC-%5BYTS.MX%5D.mp4",
+   "decade": "1950"
   },
   {
    "id": "movie-silent-battleship-potemkin",
@@ -74,46 +51,474 @@
    "year": "1925",
    "desc": "",
    "poster": "https://archive.org/services/img/silent-battleship-potemkin",
+   "genres": [
+    "دراما"
+   ],
    "license": "ملكية عامة — صدر قبل 1929",
+   "rights_basis": "تاريخ النشر قبل 1929 (ملكية عامة في أمريكا بحكم مدة الحماية)",
+   "rights_url": "https://en.wikipedia.org/wiki/Public_domain_in_the_United_States",
    "source": "archive.org",
    "source_url": "https://archive.org/details/silent-battleship-potemkin",
-   "stream": "https://archive.org/download/silent-battleship-potemkin/Battleship%20Potemkin.mp4"
+   "stream": "https://archive.org/download/silent-battleship-potemkin/Battleship%20Potemkin.mp4",
+   "decade": "1920"
   },
   {
-   "id": "movie-the-lost-world-1925",
+   "id": "movie-beat-the-devil-1953-202401",
    "type": "movie",
-   "name": "The Lost World",
-   "year": "1925",
-   "desc": "here's the 1925 adaptation of the lost world",
-   "poster": "https://archive.org/services/img/the-lost-world-1925",
-   "license": "ملكية عامة — صدر قبل 1929",
+   "name": "Beat the Devil",
+   "year": "1953",
+   "desc": "A group of con artists stake their claim on a bogus uranium mine. Watch on RetroFlix:",
+   "poster": "https://archive.org/services/img/beat-the-devil-1953_202401",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
    "source": "archive.org",
-   "source_url": "https://archive.org/details/the-lost-world-1925",
-   "stream": "https://archive.org/download/the-lost-world-1925/The%20Lost%20World%20%281925%29.ia.mp4"
+   "source_url": "https://archive.org/details/beat-the-devil-1953_202401",
+   "stream": "https://archive.org/download/beat-the-devil-1953_202401/Beat%20the%20Devil%20%281953%29.ia.mp4",
+   "decade": "1950"
   },
   {
-   "id": "movie-thegeneral720p1926",
+   "id": "movie-blender-radio-big-buck-bunny-2008-1782000157",
    "type": "movie",
-   "name": "The General",
-   "year": "1926",
-   "desc": "Title: The General Summary: When Union spies steal an engineer's beloved locomotive, he pursues it single-handedly and straight through enemy lines. Directed by: Clyde Bruckman, Buster Keaton Actors: Production Company: Buster Keaton Productions Release Date: 24 February 1927 (France) Aspect Ratio: 1.33 : 1 Johnnie loves his train (\"The General\") and Annabelle Lee. When the Civil War begins he is turned down for serv",
-   "poster": "https://archive.org/services/img/TheGeneral720p1926",
-   "license": "ملكية عامة — صدر قبل 1929",
+   "name": "Big Buck Bunny",
+   "year": "2008",
+   "desc": "Blender Radio — text effects intro by Neol, followed by 'Blender Radio: Text Effects + Big Buck Bunny (2008)' (2008) by Blender Foundation. Open-source film used under its original CC license.",
+   "poster": "https://archive.org/services/img/blender-radio-big-buck-bunny-2008-1782000157",
+   "genres": [
+    "رسوم متحركة"
+   ],
+   "license": "CC BY (مؤسسة Blender)",
+   "rights_basis": "عمل أصدرته مؤسسة Blender بترخيص Creative Commons Attribution",
+   "rights_url": "https://www.blender.org/about/license/",
    "source": "archive.org",
-   "source_url": "https://archive.org/details/TheGeneral720p1926",
-   "stream": "https://archive.org/download/TheGeneral720p1926/TheGeneral720p.mp4"
+   "source_url": "https://archive.org/details/blender-radio-big-buck-bunny-2008-1782000157",
+   "stream": "https://archive.org/download/blender-radio-big-buck-bunny-2008-1782000157/radio_2008_big-buck-bunny.ia.mp4",
+   "decade": "2000"
   },
   {
-   "id": "movie-the-jazz-singer-1927",
+   "id": "movie-carnival-of-souls-1962-202312",
    "type": "movie",
-   "name": "The Jazz Singer",
-   "year": "1927",
+   "name": "Carnival of Souls",
+   "year": "1962",
+   "desc": "Mary Henry ends up the sole survivor of a fatal car accident through mysterious circumstances. Trying to put the incident behind her, she moves to Utah and takes a job as a church organist. But her fresh start is interrupted by visions of a fiendish man. As the visions begin to occur more frequently, Mary finds herself drawn to the deserted carnival on the outskirts of town. The strangely alluring carnival may hold t",
+   "poster": "https://archive.org/services/img/carnival-of-souls-1962_202312",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/carnival-of-souls-1962_202312",
+   "stream": "https://archive.org/download/carnival-of-souls-1962_202312/Carnival%20of%20Souls%20%281962%29.mp4",
+   "decade": "1960"
+  },
+  {
+   "id": "movie-charade-stanley-donen-1963-cary-grant-audrey-hepburn-comedie",
+   "type": "movie",
+   "name": "Charade",
+   "year": "1963",
+   "desc": "Une femme est poursuivie.",
+   "poster": "https://archive.org/services/img/charade-stanley-donen-1963-cary-grant-audrey-hepburn-comedie-policiere",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/charade-stanley-donen-1963-cary-grant-audrey-hepburn-comedie-policiere",
+   "stream": "https://archive.org/download/charade-stanley-donen-1963-cary-grant-audrey-hepburn-comedie-policiere/Charade%20Stanley%20Donen%201963%20Cary%20Grant%20Audrey%20Hepburn%20Com%C3%A9die%20polici%C3%A8re.mp4",
+   "decade": "1960"
+  },
+  {
+   "id": "movie-cosmoslaundromatfirstcycle",
+   "type": "movie",
+   "name": "Cosmos Laundromat",
+   "year": "2015",
+   "desc": "On a desolate island, suicidal sheep Franck meets his fate in a quirky salesman, who offers him the gift of a lifetime. Little does he know that he can only handle so much lifetime.",
+   "poster": "https://archive.org/services/img/CosmosLaundromatFirstCycle",
+   "genres": [
+    "رسوم متحركة"
+   ],
+   "license": "CC BY (مؤسسة Blender)",
+   "rights_basis": "عمل أصدرته مؤسسة Blender بترخيص Creative Commons Attribution",
+   "rights_url": "https://www.blender.org/about/license/",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/CosmosLaundromatFirstCycle",
+   "stream": "https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20%281080p%29.mp4",
+   "decade": "2010"
+  },
+  {
+   "id": "movie-doa-1950-202506",
+   "type": "movie",
+   "name": "D.O.A.",
+   "year": "1949",
+   "desc": "Frank Bigelow is about to die, and he knows it. The accountant has been poisoned and has only 24 hours before the lethal concoction kills him. Determined to find out who his murderer is, Frank, with the help of his assistant and girlfriend, Paula, begins to trace ba ck over his last steps. As he frantically tries to unravel the mystery behind his own impending demise, his sleuthing leads him to a group of crooked bus",
+   "poster": "https://archive.org/services/img/doa-1950_202506",
+   "genres": [
+    "غموض"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/doa-1950_202506",
+   "stream": "https://archive.org/download/doa-1950_202506/DOA%201950.ia.mp4",
+   "decade": "1940"
+  },
+  {
+   "id": "movie-dementia-13-1963-202312",
+   "type": "movie",
+   "name": "Dementia 13",
+   "year": "1963",
+   "desc": "Shocked by the death of her spouse, a scheming widow hatches a bold plan to get her hands on the inheritance, unaware that she is targeted by an axe-wielding murderer who lurks in the family's estate. What mystery shrouds the noble house? Watch on RetroFlix: https://retroflix.org/dementia-13-1963/",
+   "poster": "https://archive.org/services/img/dementia-13-1963_202312",
+   "genres": [
+    "غموض"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/dementia-13-1963_202312",
+   "stream": "https://archive.org/download/dementia-13-1963_202312/Dementia%2013%20%281963%29.mp4",
+   "decade": "1960"
+  },
+  {
+   "id": "movie-detour-ipod",
+   "type": "movie",
+   "name": "Detour",
+   "year": "1945",
+   "desc": "\"Man is involved in two freakish accidents that make him look like a murderer. Poverty row masterwork that is the most precise elucidation of the noir theme of explicit fatalism.\" - noir expert Spencer Selby A B-movie, it was shot in six days. The film, budgeted for $89,000, but cost $117,000 to make. Cast: Tom Neal, Ann Savage, Claudia Drake, Edmund MacDonald, Tim Ryan, Roger Clark, Pat Gleason, Esther Howard. Origi",
+   "poster": "https://archive.org/services/img/detour_ipod",
+   "genres": [
+    "دراما",
+    "جريمة",
+    "غموض"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/detour_ipod",
+   "stream": "https://archive.org/download/detour_ipod/Detour.mp4",
+   "decade": "1940"
+  },
+  {
+   "id": "movie-elephantsdream-277",
+   "type": "movie",
+   "name": "Elephants Dream",
+   "year": "2006",
+   "desc": "Elephants Dream is the story of two strange characters exploring a capricious and seemingly infinite machine. The elder, Proog, acts as a tour-guide and protector, happily showing off the sights and dangers of the machine to his initially curious but increasingly skeptical protege Emo. As their journey unfolds we discover signs that the machine is not all Proog thinks it is, and his guiding takes on a more desperate ",
+   "poster": "https://archive.org/services/img/ElephantsDream_277",
+   "genres": [
+    "رسوم متحركة"
+   ],
+   "license": "CC BY (مؤسسة Blender)",
+   "rights_basis": "عمل أصدرته مؤسسة Blender بترخيص Creative Commons Attribution",
+   "rights_url": "https://www.blender.org/about/license/",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/ElephantsDream_277",
+   "stream": "https://archive.org/download/ElephantsDream_277/elephant_dreams_640.mp4",
+   "decade": "2000"
+  },
+  {
+   "id": "movie-gullivers-travels-202610",
+   "type": "movie",
+   "name": "Gulliver's Travels",
+   "year": "1939",
+   "desc": "Gulliver's Travels 65th Anniversary 2004 DigiView DVD ISO Notes: Public domain film The (8) symbol on the cover means this was 8 in a series, but I'm unsure which series.",
+   "poster": "https://archive.org/services/img/gullivers-travels_202610",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/gullivers-travels_202610",
+   "stream": "https://archive.org/download/gullivers-travels_202610/GULLIVERS_TRAVELS3.mp4",
+   "decade": "1930"
+  },
+  {
+   "id": "movie-his-girl-friday-1940-202109",
+   "type": "movie",
+   "name": "His Girl Friday",
+   "year": "1940",
+   "desc": "HD version of His Girl Friday Loosely based on the 1928 stage play \"The Front Page\", this is the second version of the movie to be on film. The plot remains pretty much unchanged other than the character of \"Hildy\" has been altered from a male character to a female character and divorced from News Paper editor Walter Burns. Once again Hildy is on her way to New York with fiancé and tricked into covering the hanging o",
+   "poster": "https://archive.org/services/img/his-girl-friday-1940_202109",
+   "genres": [
+    "كوميدي",
+    "رومانسي"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/his-girl-friday-1940_202109",
+   "stream": "https://archive.org/download/his-girl-friday-1940_202109/His%20Girl%20Friday%20%281940%29.mp4",
+   "decade": "1940"
+  },
+  {
+   "id": "movie-kansas-city-confidential-1952-202307",
+   "type": "movie",
+   "name": "Kansas City Confidential",
+   "year": "1952",
+   "desc": "A down-on-his-luck ex-GI finds himself framed for an armored car robbery. When he's finally released for lack of evidence--after having been beaten up and tortured by the police--he sets out to discover who set him up, and why. The trail leads him into Mexico and a web of hired killers and corrupt cops. Watch on RetroFlix.org: https://retroflix.org/kansas-city-confidential-1952/",
+   "poster": "https://archive.org/services/img/kansas-city-confidential-1952_202307",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/kansas-city-confidential-1952_202307",
+   "stream": "https://archive.org/download/kansas-city-confidential-1952_202307/Kansas%20City%20Confidential%20%281952%29.mp4",
+   "decade": "1950"
+  },
+  {
+   "id": "movie-mclintock-avi",
+   "type": "movie",
+   "name": "McLintock!",
+   "year": "1963",
+   "desc": "This great comedy western stars John Wayne,Maureen O'Hara,Patrick Wayne, Stefanie Powers,Chill Wills, and Strother Marten. There is a hilarious mudhole fight scene at the end.",
+   "poster": "https://archive.org/services/img/Mclintock.avi",
+   "genres": [
+    "كوميدي",
+    "غربي"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/Mclintock.avi",
+   "stream": "https://archive.org/download/Mclintock.avi/Mclintock.mp4",
+   "decade": "1960"
+  },
+  {
+   "id": "movie-meet-john-doe",
+   "type": "movie",
+   "name": "Meet John Doe",
+   "year": "1941",
+   "desc": "You can find more information regarding this film on its IMDb page .",
+   "poster": "https://archive.org/services/img/meet_john_doe",
+   "genres": [
+    "كوميدي"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/meet_john_doe",
+   "stream": "https://archive.org/download/meet_john_doe/meet_john_doe.mp4",
+   "decade": "1940"
+  },
+  {
+   "id": "movie-silent-nanook-of-the-north",
+   "type": "movie",
+   "name": "Nanook of the North",
+   "year": "1922",
    "desc": "",
-   "poster": "https://archive.org/services/img/the-jazz-singer-1927",
+   "poster": "https://archive.org/services/img/silent-nanook-of-the-north",
+   "genres": [
+    "دراما"
+   ],
    "license": "ملكية عامة — صدر قبل 1929",
+   "rights_basis": "تاريخ النشر قبل 1929 (ملكية عامة في أمريكا بحكم مدة الحماية)",
+   "rights_url": "https://en.wikipedia.org/wiki/Public_domain_in_the_United_States",
    "source": "archive.org",
-   "source_url": "https://archive.org/details/the-jazz-singer-1927",
-   "stream": "https://archive.org/download/the-jazz-singer-1927/The%20Jazz%20Singer%20%281927%29.mp4"
+   "source_url": "https://archive.org/details/silent-nanook-of-the-north",
+   "stream": "https://archive.org/download/silent-nanook-of-the-north/Nanook%20of%20the%20North.mp4",
+   "decade": "1920"
+  },
+  {
+   "id": "movie-night-of-the-living-dead-ipod",
+   "type": "movie",
+   "name": "Night of the Living Dead",
+   "year": "1968",
+   "desc": "In this classic yet still creepy horror film, strangers hold up in a rural Pennsylvania farmhouse and battle constant attacks from dead locals who have been brought back to life by mysterious radiation. WARNING - This is a graphic horror film with some gory special effects. You can find more information regarding this film on its IMDb page Flash Web Video FLV File (right-click to download)",
+   "poster": "https://archive.org/services/img/night_of_the_living_dead_ipod",
+   "genres": [
+    "رعب"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/night_of_the_living_dead_ipod",
+   "stream": "https://archive.org/download/night_of_the_living_dead_ipod/night_of_the_living_dead.mp4",
+   "decade": "1960"
+  },
+  {
+   "id": "movie-nosferatusilent",
+   "type": "movie",
+   "name": "Nosferatu",
+   "year": "1922",
+   "desc": "A public domain copy of the 1922 silent film Nosferatu, with the pre-composed music track removed, feel free to utilize this print when composing your own scores.",
+   "poster": "https://archive.org/services/img/NosferatuSilent",
+   "genres": [
+    "رعب",
+    "صامت"
+   ],
+   "license": "ملكية عامة — صدر قبل 1929",
+   "rights_basis": "تاريخ النشر قبل 1929 (ملكية عامة في أمريكا بحكم مدة الحماية)",
+   "rights_url": "https://en.wikipedia.org/wiki/Public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/NosferatuSilent",
+   "stream": "https://archive.org/download/NosferatuSilent/Nosferatu%20%28silent%29.ia.mp4",
+   "decade": "1920"
+  },
+  {
+   "id": "movie-nothing-sacred-1937-by-william-a-wellman",
+   "type": "movie",
+   "name": "Nothing Sacred",
+   "year": "1937",
+   "desc": "Nothing Sacred (1937) by William A. Wellman. PD due to lack of copyright renewal.",
+   "poster": "https://archive.org/services/img/nothing-sacred-1937-by-william-a.-wellman",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/nothing-sacred-1937-by-william-a.-wellman",
+   "stream": "https://archive.org/download/nothing-sacred-1937-by-william-a.-wellman/Nothing.Sacred.1937.1080p.BluRay.x264-%5BYTS.AM%5D.mp4",
+   "decade": "1930"
+  },
+  {
+   "id": "movie-ohb4354351",
+   "type": "movie",
+   "name": "Of Human Bondage",
+   "year": "1934",
+   "desc": "Title: Of Human Bondage Summary: A young man finds himself attracted to a cold and unfeeling waitress who may ultimately destroy them both. Directed by: John Cromwell Actors: Bette Davis, Leslie Howard, Frances Dee Production Company: RKO Radio Pictures Release Date: 20 July 1934 (USA) Aspect Ratio: 1.37 : 1 Abandoning artistic ambitions, sensitive and club-footed Philip Carey enrolls in medical school and falls in l",
+   "poster": "https://archive.org/services/img/ohb4354351",
+   "genres": [
+    "دراما",
+    "رومانسي"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/ohb4354351",
+   "stream": "https://archive.org/download/ohb4354351/ohb4354351.mp4",
+   "decade": "1930"
+  },
+  {
+   "id": "movie-penny-serenade-1941-com-rom-tcc-a-1-coloring",
+   "type": "movie",
+   "name": "Penny Serenade",
+   "year": "1941",
+   "desc": "TRIVIA : 01) A STORY FOR THOSE WHO HAVE LOVED...and those who have never loved, but hope to! 02) The Rapture and Ecstasy of Love at First Sight. 03) The Heart-Strings Music of a First \"I Love You\" (original poster) PLOT : A couple's big dreams give way to a life full of unexpected sadness and unexpected joy.As Julie prepares to leave her husband Roger, she begins to play through a stack of recordings, each of which r",
+   "poster": "https://archive.org/services/img/penny-serenade-1941-com-rom-tcc-a-1-coloring",
+   "genres": [
+    "دراما",
+    "رومانسي"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/penny-serenade-1941-com-rom-tcc-a-1-coloring",
+   "stream": "https://archive.org/download/penny-serenade-1941-com-rom-tcc-a-1-coloring/Penny%20Serenade%20%281941%20ComRom%20TCC%20-A1%20Coloring%21.mp4",
+   "decade": "1940"
+  },
+  {
+   "id": "movie-plan-9-from-outer-space",
+   "type": "movie",
+   "name": "Plan 9 from Outer Space",
+   "year": "1959",
+   "desc": "Plan 9 from Outer Space is a 1959 independently made American black-and-white science fiction-horror film, produced, written, directed, and edited by Ed Wood. It stars Gregory Walcott, Mona McKinnon, Tor Johnson, and \"Vampira\" (Maila Nurmi) and is narrated by Criswell. It also posthumously bills Bela Lugosi as a guest-star (silent footage of the actor had been shot by Wood for another, unfinished film just prior to L",
+   "poster": "https://archive.org/services/img/plan-9-from-outer-space",
+   "genres": [
+    "رعب",
+    "خيال علمي"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/plan-9-from-outer-space",
+   "stream": "https://archive.org/download/plan-9-from-outer-space/plan-9-from-outer-space.mp4",
+   "decade": "1950"
+  },
+  {
+   "id": "movie-quicksand-1950-dvdrip-x-264-handjob",
+   "type": "movie",
+   "name": "Quicksand",
+   "year": "1950",
+   "desc": "When the Archive didn't have a copy of the film that met my standards for quality, I found this version on Bittorrent. Even then, it's not perfect -- but, after searching far and wide, this is the highest quality version that I could find at the time of upload. I hope that you enjoy it. Thank you to the original rippers, encoders, and seeders!",
+   "poster": "https://archive.org/services/img/quicksand.-1950.-dvdrip.x-264-handjob",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/quicksand.-1950.-dvdrip.x-264-handjob",
+   "stream": "https://archive.org/download/quicksand.-1950.-dvdrip.x-264-handjob/Quicksand.1950.DVDRip.x264-HANDJOB.mp4",
+   "decade": "1950"
+  },
+  {
+   "id": "movie-scarlet-street-1945",
+   "type": "movie",
+   "name": "Scarlet Street",
+   "year": "1945",
+   "desc": "Cashier and part-time starving artist Christopher Cross is absolutely smitten with the beautiful Kitty March. Kitty plays along, but she's really only interested in Johnny, a two-bit crook. When Kitty and Johnny find out that art dealers are interested in Chris's work, they con him into letting Kitty take credit for the paintings. Cross allows it because he is in love with Kitty, but his love will only let her get aw",
+   "poster": "https://archive.org/services/img/scarlet-street-1945",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/scarlet-street-1945",
+   "stream": "https://archive.org/download/scarlet-street-1945/Scarlet%20Street%20%281945%29.mp4",
+   "decade": "1940"
+  },
+  {
+   "id": "movie-silent-sherlock-jr",
+   "type": "movie",
+   "name": "Sherlock Jr.",
+   "year": "1924",
+   "desc": "",
+   "poster": "https://archive.org/services/img/silent-sherlock-jr-",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة — صدر قبل 1929",
+   "rights_basis": "تاريخ النشر قبل 1929 (ملكية عامة في أمريكا بحكم مدة الحماية)",
+   "rights_url": "https://en.wikipedia.org/wiki/Public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/silent-sherlock-jr-",
+   "stream": "https://archive.org/download/silent-sherlock-jr-/Sherlock%20Jr..mp4",
+   "decade": "1920"
+  },
+  {
+   "id": "movie-sintel-2010",
+   "type": "movie",
+   "name": "Sintel",
+   "year": "2010",
+   "desc": "sintel",
+   "poster": "https://archive.org/services/img/sintel-2010",
+   "genres": [
+    "خيال علمي"
+   ],
+   "license": "CC BY (مؤسسة Blender)",
+   "rights_basis": "عمل أصدرته مؤسسة Blender بترخيص Creative Commons Attribution",
+   "rights_url": "https://www.blender.org/about/license/",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/sintel-2010",
+   "stream": "https://archive.org/download/sintel-2010/Sintel%20%282010%29.mp4",
+   "decade": "2010"
   },
   {
    "id": "movie-steamboat-bill-jr-1928-by-buster-keaton",
@@ -122,10 +527,290 @@
    "year": "1928",
    "desc": "Steamboat Bill, Jr. (1928) by Buster Keaton",
    "poster": "https://archive.org/services/img/steamboat-bill-jr.-1928-by-buster-keaton",
+   "genres": [
+    "دراما"
+   ],
    "license": "ملكية عامة — صدر قبل 1929",
+   "rights_basis": "تاريخ النشر قبل 1929 (ملكية عامة في أمريكا بحكم مدة الحماية)",
+   "rights_url": "https://en.wikipedia.org/wiki/Public_domain_in_the_United_States",
    "source": "archive.org",
    "source_url": "https://archive.org/details/steamboat-bill-jr.-1928-by-buster-keaton",
-   "stream": "https://archive.org/download/steamboat-bill-jr.-1928-by-buster-keaton/Steamboat.Bill.Jr..1928.1080p.BluRay.x264.AAC5.1-%5BYTS.MX%5D.mp4"
+   "stream": "https://archive.org/download/steamboat-bill-jr.-1928-by-buster-keaton/Steamboat.Bill.Jr..1928.1080p.BluRay.x264.AAC5.1-%5BYTS.MX%5D.mp4",
+   "decade": "1920"
+  },
+  {
+   "id": "movie-tears-of-steel-202504",
+   "type": "movie",
+   "name": "Tears of Steel",
+   "year": "2012",
+   "desc": "tears of steel",
+   "poster": "https://archive.org/services/img/tears-of-steel_202504",
+   "genres": [
+    "خيال علمي"
+   ],
+   "license": "CC BY (مؤسسة Blender)",
+   "rights_basis": "عمل أصدرته مؤسسة Blender بترخيص Creative Commons Attribution",
+   "rights_url": "https://www.blender.org/about/license/",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/tears-of-steel_202504",
+   "stream": "https://archive.org/download/tears-of-steel_202504/Tears%20of%20Steel.mp4",
+   "decade": "2010"
+  },
+  {
+   "id": "movie-the-amazing-mr-x-1948",
+   "type": "movie",
+   "name": "The Amazing Mr. X",
+   "year": "1948",
+   "desc": "On the beach one night, Christine Faber, two years a widow, thinks she hears her late husband Paul calling out of the surf...then meets a tall dark man, Alexis, who seems to know all about such things. After more ghostly manifestations, Christine and younger sister Janet become enmeshed in the eerie artifices of Alexis; but he in turn finds himself manipulated into deeper deviltry than he had in mind... Watch on Retr",
+   "poster": "https://archive.org/services/img/the-amazing-mr.-x-1948",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/the-amazing-mr.-x-1948",
+   "stream": "https://archive.org/download/the-amazing-mr.-x-1948/The%20Amazing%20Mr.%20X%20%281948%29.mp4",
+   "decade": "1940"
+  },
+  {
+   "id": "movie-thebrainthatwouldntdie1962-202009",
+   "type": "movie",
+   "name": "The Brain That Wouldn't Die",
+   "year": "1962",
+   "desc": "The Brain That Wouldn't Die (also known as The Head That Wouldn't Die or The Brain That Couldn't Die ) is a 1962 American science fiction horror film directed by Joseph Green and written by Green and Rex Carlton.",
+   "poster": "https://archive.org/services/img/thebrainthatwouldntdie1962_202009",
+   "genres": [
+    "رعب",
+    "خيال علمي"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/thebrainthatwouldntdie1962_202009",
+   "stream": "https://archive.org/download/thebrainthatwouldntdie1962_202009/THEATRICAL%20CUT.mp4",
+   "decade": "1960"
+  },
+  {
+   "id": "movie-the-cabinet-of-dr-caligari-1920-by-robert-wiene",
+   "type": "movie",
+   "name": "The Cabinet of Dr. Caligari",
+   "year": "1920",
+   "desc": "The Cabinet of Dr. Caligari (1920) by Robert Wiene. PD in USA.",
+   "poster": "https://archive.org/services/img/the-cabinet-of-dr.-caligari-1920-by-robert-wiene",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة — صدر قبل 1929",
+   "rights_basis": "تاريخ النشر قبل 1929 (ملكية عامة في أمريكا بحكم مدة الحماية)",
+   "rights_url": "https://en.wikipedia.org/wiki/Public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/the-cabinet-of-dr.-caligari-1920-by-robert-wiene",
+   "stream": "https://archive.org/download/the-cabinet-of-dr.-caligari-1920-by-robert-wiene/The.Cabinet.Of.Dr..Caligari.1920.1080p.BluRay.x264.AAC5.1-%5BYTS.MX%5D.mp4",
+   "decade": "1920"
+  },
+  {
+   "id": "movie-the-front-page-1931-20250709",
+   "type": "movie",
+   "name": "The Front Page",
+   "year": "1931",
+   "desc": "I've been researching newly public domain films from 1929 and earlier, so I'm uploading the best possible copies that I can find. Overshadowed by its eventual remake, The Front Page follows a newspaper reporter who wants to retire to live with his new fiancé, though his editor tries any method available to prevent that. His Girl Friday and the 1978 version are better remembered today, but this adaptation of the 1928 ",
+   "poster": "https://archive.org/services/img/the-front-page-1931_20250709",
+   "genres": [
+    "كوميدي"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/the-front-page-1931_20250709",
+   "stream": "https://archive.org/download/the-front-page-1931_20250709/The%20Front%20Page%20%281931%29.mp4",
+   "decade": "1930"
+  },
+  {
+   "id": "movie-thegeneral720p1926",
+   "type": "movie",
+   "name": "The General",
+   "year": "1926",
+   "desc": "Title: The General Summary: When Union spies steal an engineer's beloved locomotive, he pursues it single-handedly and straight through enemy lines. Directed by: Clyde Bruckman, Buster Keaton Actors: Production Company: Buster Keaton Productions Release Date: 24 February 1927 (France) Aspect Ratio: 1.33 : 1 Johnnie loves his train (\"The General\") and Annabelle Lee. When the Civil War begins he is turned down for serv",
+   "poster": "https://archive.org/services/img/TheGeneral720p1926",
+   "genres": [
+    "كوميدي",
+    "دراما",
+    "غربي"
+   ],
+   "license": "ملكية عامة — صدر قبل 1929",
+   "rights_basis": "تاريخ النشر قبل 1929 (ملكية عامة في أمريكا بحكم مدة الحماية)",
+   "rights_url": "https://en.wikipedia.org/wiki/Public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/TheGeneral720p1926",
+   "stream": "https://archive.org/download/TheGeneral720p1926/TheGeneral720p.mp4",
+   "decade": "1920"
+  },
+  {
+   "id": "movie-the-hitch-hiker-1953-by-ida-lupino",
+   "type": "movie",
+   "name": "The Hitch-Hiker",
+   "year": "1953",
+   "desc": "The Hitch-Hiker (1953) by Ida Lupino. PD due to lack of copyright renewal.",
+   "poster": "https://archive.org/services/img/the-hitch-hiker-1953-by-ida-lupino",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/the-hitch-hiker-1953-by-ida-lupino",
+   "stream": "https://archive.org/download/the-hitch-hiker-1953-by-ida-lupino/The.Hitch-Hiker.1953.1080p.BluRay.x264-%5BYTS.AG%5D.mp4",
+   "decade": "1950"
+  },
+  {
+   "id": "movie-the-jazz-singer-1927",
+   "type": "movie",
+   "name": "The Jazz Singer",
+   "year": "1927",
+   "desc": "",
+   "poster": "https://archive.org/services/img/the-jazz-singer-1927",
+   "genres": [
+    "صامت"
+   ],
+   "license": "ملكية عامة — صدر قبل 1929",
+   "rights_basis": "تاريخ النشر قبل 1929 (ملكية عامة في أمريكا بحكم مدة الحماية)",
+   "rights_url": "https://en.wikipedia.org/wiki/Public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/the-jazz-singer-1927",
+   "stream": "https://archive.org/download/the-jazz-singer-1927/The%20Jazz%20Singer%20%281927%29.mp4",
+   "decade": "1920"
+  },
+  {
+   "id": "movie-the-little-princess-1939",
+   "type": "movie",
+   "name": "The Little Princess",
+   "year": "1939",
+   "desc": "A little girl goes in search of her father who is reported missing by the military during the Second Boer War. Watch on RetroFlix: https://retroflix.org/the-little-princess-1939/",
+   "poster": "https://archive.org/services/img/the-little-princess-1939",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/the-little-princess-1939",
+   "stream": "https://archive.org/download/the-little-princess-1939/The%20Little%20Princess%20%281939%29.mp4",
+   "decade": "1930"
+  },
+  {
+   "id": "movie-the-little-shop-of-horrors-1960-202310",
+   "type": "movie",
+   "name": "The Little Shop of Horrors",
+   "year": "1960",
+   "desc": "Seymour works in a skid row florist shop and is in love with his beautiful co-worker, Audrey. He creates a new plant that not only talks but cannot survive without human flesh and blood. Watch on RetroFlix: https://retroflix.org/the-little-shop-of-horrors-1960/",
+   "poster": "https://archive.org/services/img/the-little-shop-of-horrors-1960_202310",
+   "genres": [
+    "رعب"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/the-little-shop-of-horrors-1960_202310",
+   "stream": "https://archive.org/download/the-little-shop-of-horrors-1960_202310/The%20Little%20Shop%20of%20Horrors%20%281960%29.mp4",
+   "decade": "1960"
+  },
+  {
+   "id": "movie-the-lost-world-1925",
+   "type": "movie",
+   "name": "The Lost World",
+   "year": "1925",
+   "desc": "here's the 1925 adaptation of the lost world",
+   "poster": "https://archive.org/services/img/the-lost-world-1925",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة — صدر قبل 1929",
+   "rights_basis": "تاريخ النشر قبل 1929 (ملكية عامة في أمريكا بحكم مدة الحماية)",
+   "rights_url": "https://en.wikipedia.org/wiki/Public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/the-lost-world-1925",
+   "stream": "https://archive.org/download/the-lost-world-1925/The%20Lost%20World%20%281925%29.ia.mp4",
+   "decade": "1920"
+  },
+  {
+   "id": "movie-the-navigator-1924-by-donald-crisp-and-buster-keaton",
+   "type": "movie",
+   "name": "The Navigator",
+   "year": "1924",
+   "desc": "The Navigator (1924) by Donald Crisp and Buster Keaton",
+   "poster": "https://archive.org/services/img/the-navigator-1924-by-donald-crisp-and-buster-keaton",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة — صدر قبل 1929",
+   "rights_basis": "تاريخ النشر قبل 1929 (ملكية عامة في أمريكا بحكم مدة الحماية)",
+   "rights_url": "https://en.wikipedia.org/wiki/Public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/the-navigator-1924-by-donald-crisp-and-buster-keaton",
+   "stream": "https://archive.org/download/the-navigator-1924-by-donald-crisp-and-buster-keaton/The.Navigator.1924.1080p.BluRay.x264-%5BYTS.AM%5D.mp4",
+   "decade": "1920"
+  },
+  {
+   "id": "movie-the-red-house-1947",
+   "type": "movie",
+   "name": "The Red House",
+   "year": "1947",
+   "desc": "An old man and his sister are concealing a terrible secret from their adopted teen daughter, concerning a hidden abandoned farmhouse, located deep in the woods. Watch on RetroFlix: https://retroflix.org/the-red-house-1947/",
+   "poster": "https://archive.org/services/img/the-red-house-1947",
+   "genres": [
+    "دراما"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/the-red-house-1947",
+   "stream": "https://archive.org/download/the-red-house-1947/The%20Red%20House%20%281947%29.mp4",
+   "decade": "1940"
+  },
+  {
+   "id": "movie-dvd-the-stranger",
+   "type": "movie",
+   "name": "The Stranger",
+   "year": "1946",
+   "desc": "",
+   "poster": "https://archive.org/services/img/dvd_the-stranger",
+   "genres": [
+    "دراما",
+    "جريمة"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/dvd_the-stranger",
+   "stream": "https://archive.org/download/dvd_the-stranger/disc1/output.mp4",
+   "decade": "1940"
+  },
+  {
+   "id": "movie-the-wasp-woman-1959-202406",
+   "type": "movie",
+   "name": "The Wasp Woman",
+   "year": "1959",
+   "desc": "The Wasp Woman is a 1959 film about a cosmetics queen, who develops a youth formula from jelly taken from queen wasp.",
+   "poster": "https://archive.org/services/img/the-wasp-woman-1959_202406",
+   "genres": [
+    "رعب"
+   ],
+   "license": "ملكية عامة (أمريكا)",
+   "rights_basis": "مدرج في قائمة أفلام الملكية العامة في أمريكا على ويكيبيديا (فقدان حقوق/عدم تجديد)",
+   "rights_url": "https://en.wikipedia.org/wiki/List_of_films_in_the_public_domain_in_the_United_States",
+   "source": "archive.org",
+   "source_url": "https://archive.org/details/the-wasp-woman-1959_202406",
+   "stream": "https://archive.org/download/the-wasp-woman-1959_202406/The%20Wasp%20Woman%20%281959%29.mp4",
+   "decade": "1950"
   }
  ],
  "series": [],
