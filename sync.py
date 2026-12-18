@@ -1,18 +1,64 @@
 #!/usr/bin/env python3
-"""يبني data/catalog.json من مصادر مسموح إعادة توزيعها فقط.
-archive.org: ملكية عامة أو ترخيص مفتوح صريح (PD Mark, CC0, CC BY, CC BY-SA, GFDL).
-iptv-org: قنوات FTA من قائمة سماح صريحة فقط (منع افتراضي).
+"""يبني data/catalog.json من قوائم سماح صريحة (allowlist) متحقق منها يدويًا.
+
+قاعدة المحتوى:
+- الأفلام: أفلام صدرت قبل 1929 (ملكية عامة في أمريكا بحكم تاريخ النشر)، أو أعمال أعلن
+  ناشرها نفسه إنها مفتوحة. سنة الإصدار اتأكدت من مصدر مستقل (Wikipedia) مش من وسم
+  رافع الملف على archive.org.
+- المسلسلات: مفيش حاليًا (حقوق مسلسلات الخمسينات مش موثقة، فمش بنخمّن).
+- القنوات: قنوات FTA بس، ولازم يكون الستريم على دومين الهيئة نفسها أو الـCDN الرسمي بتاعها.
+- السكربت مش بيضيف أي حاجة تلقائيًا من metadata: أي إضافة لازم تتكتب هنا بالـid بعد المراجعة.
 """
 import json, re, sys, time, urllib.parse, urllib.request
 
 UA = "ecod-media-sync/1.0 (+static site)"
-OPEN = ("publicdomain/mark", "publicdomain/zero", "licenses/by/", "licenses/by-sa/", "gnu.org/licenses/fdl")
 
-FTA_ALLOW = ["BBCNews.uk","DW.de","France24.fr","EuronewsEnglish.fr","AlJazeera.qa","AlJazeeraMubasher.qa",
-  "TRTWorld.tr","TRTArabi.tr","NHKWorldJapan.jp","SkyNews.uk","SkyNewsArabia.ae","ABCNews.au","CGTN.cn",
-  "AlArabiyaEnglish.sa","AlHadath.sa","AlEkhbariya.sa","PBS.us","SVT1.se","SVT2.se","NRK1.no","ZDF.de",
-  "arte.de","Rai1.it","TVEInternacionalEurope.es","Kan11.il","SBC.sa","AlSaudiya.sa","JordanTV.jo",
-  "BahrainInternational.bh","AlAoula.ma","2MMonde.ma","ERTU1.eg","ERTU2.eg","NileNews.eg","NileTVInternational.eg"]
+# (archive.org identifier, الاسم المعروض, سنة الإصدار المتحقق منها)
+MOVIES = [
+    ("the-cabinet-of-dr.-caligari-1920-by-robert-wiene", "The Cabinet of Dr. Caligari", "1920"),
+    ("Haxan1922", "Häxan", "1922"),
+    ("NosferatuSilent", "Nosferatu", "1922"),
+    ("silent-nanook-of-the-north", "Nanook of the North", "1922"),
+    ("safety-last-1923", "Safety Last!", "1923"),
+    ("silent-sherlock-jr-", "Sherlock Jr.", "1924"),
+    ("greed-1924-ld", "Greed", "1924"),
+    ("the-navigator-1924-by-donald-crisp-and-buster-keaton", "The Navigator", "1924"),
+    ("the-phantom-of-the-opera-1925-tmdb964", "The Phantom of the Opera", "1925"),
+    ("silent-battleship-potemkin", "Battleship Potemkin", "1925"),
+    ("the-lost-world-1925", "The Lost World", "1925"),
+    ("ben-hur-a-tale-of-the-christ-1925", "Ben-Hur: A Tale of the Christ", "1925"),
+    ("the-big-parade-1925_202505", "The Big Parade", "1925"),
+    ("TheGeneral720p1926", "The General", "1926"),
+    ("metropolis-1927-4-k-u-rnemls-bwry", "Metropolis", "1927"),
+    ("the-jazz-singer-1927", "The Jazz Singer", "1927"),
+    ("TheCrowd1928", "The Crowd", "1928"),
+    ("steamboat-bill-jr.-1928-by-buster-keaton", "Steamboat Bill, Jr.", "1928"),
+]
+
+# مسلسلات: مفيش عناصر متحقق منها حاليًا.
+SERIES = []
+
+# (iptv-org channel id, الاسم المعروض, جزء من دومين الهيئة الرسمي)
+CHANNELS = [
+    ("AlJazeeraMubasher.qa", "Al Jazeera Mubasher", "getaj.net"),
+    ("DW.de", "DW", "dwamdstream"),
+    ("EuronewsEnglish.fr", "Euronews English", "cdn-euronews"),
+    ("TRTArabi.tr", "TRT Arabi", "trt.com.tr"),
+    ("NHKWorldJapan.jp", "NHK World-Japan", "nhkworld.jp"),
+    ("SkyNewsArabia.ae", "Sky News Arabia", "skynewsarabia.com"),
+    ("AlArabiyaEnglish.sa", "Al Arabiya English", "alarabiya.net"),
+    ("AlHadath.sa", "Al Hadath", "alarabiya.net"),
+    ("PBS.us", "PBS", "pbs.org"),
+    ("SVT1.se", "SVT1", "svt-live-channel"),
+    ("SVT2.se", "SVT2", "svt-live-channel"),
+    ("NRK1.no", "NRK1", "nrk-live-no"),
+    ("ZDF.de", "ZDF", "zdf-hls"),
+    ("arte.de", "arte", "artesimulcast"),
+    ("TVEInternacionalEurope.es", "TVE Internacional Europe", "rtve.es"),
+    ("Kan11.il", "Kan 11", "kancdn"),
+    ("JordanTV.jo", "Jordan TV", "jrtv-live"),
+    ("ABCNews.au", "ABC News (Australia)", "abc-news-dmd-streams"),
+]
 
 def get_json(url, tries=3):
     for i in range(tries):
@@ -20,53 +66,20 @@ def get_json(url, tries=3):
             r = urllib.request.Request(url, headers={"user-agent": UA, "accept": "application/json"})
             with urllib.request.urlopen(r, timeout=60) as resp:
                 return json.loads(resp.read().decode("utf-8", "replace"))
-        except Exception as e:
+        except Exception:
             if i == tries - 1:
                 raise
             time.sleep(2)
 
-def open_license(lic):
-    u = str(lic or "").lower()
-    return any(k in u for k in OPEN)
+def clean(t, n=500):
+    t = re.sub(r"<[^>]*>", " ", str(t or ""))
+    return re.sub(r"\s+", " ", t).strip()[:n]
 
 def one(v):
     return v[0] if isinstance(v, list) and v else (v or "")
 
-BLOCK = ("nudist","nude","naked","erotic","adult film","xxx","sexploitation","porno","playboy","striptease","lingerie")
-
-def blocked(title):
-    t = str(title or "").lower()
-    return any(b in t for b in BLOCK)
-
-def clean(t, n=600):
-    t = re.sub(r"<[^>]*>", " ", str(t or ""))
-    return re.sub(r"\s+", " ", t).strip()[:n]
-
-def archive_items(collection, rows, pages=3):
-    out = []
-    seen = set()
-    for page in range(1, pages + 1):
-        q = "collection:%s AND mediatype:movies AND licenseurl:*" % collection
-        url = ("https://archive.org/advancedsearch.php?q=" + urllib.parse.quote(q) +
-               "&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&fl%5B%5D=description&fl%5B%5D=licenseurl"
-               "&sort%5B%5D=downloads+desc&rows=" + str(rows) + "&page=" + str(page) + "&output=json")
-        try:
-            docs = (get_json(url).get("response") or {}).get("docs") or []
-        except Exception:
-            break
-        if not docs:
-            break
-        for d in docs:
-            ident = d.get("identifier")
-            if not ident or not d.get("title") or ident in seen:
-                continue
-            seen.add(ident)
-            if not open_license(one(d.get("licenseurl"))):
-                continue
-            if blocked(one(d.get("title"))) or blocked(one(d.get("description"))):
-                continue
-            out.append(d)
-    return out
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")[:60]
 
 def playable(identifier):
     d = get_json("https://archive.org/metadata/" + urllib.parse.quote(identifier))
@@ -79,92 +92,83 @@ def playable(identifier):
     return ("https://archive.org/download/" + urllib.parse.quote(identifier) + "/" +
             urllib.parse.quote(cands[0]["name"]))
 
-def slug(s):
-    return re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")[:60]
-
-def archive_block(collection, kind, rows, limit):
-    items = []
-    for d in archive_items(collection, rows):
-        if len(items) >= limit:
-            break
+def build_movies():
+    out = []
+    for ident, name, year in MOVIES:
         try:
-            stream = playable(d["identifier"])
-        except Exception:
-            stream = ""
+            meta = get_json("https://archive.org/metadata/" + urllib.parse.quote(ident))
+        except Exception as e:
+            print("skip", ident, "meta error", e); continue
+        m = meta.get("metadata") or {}
+        stream = playable(ident)
         if not stream:
-            continue
-        lic = one(d.get("licenseurl"))
-        items.append({
-            "id": kind + "-" + slug(d["identifier"]),
-            "type": kind,
-            "name": clean(one(d.get("title")), 180),
-            "year": (str(one(d.get("year")))[:4] or ""),
-            "desc": clean(one(d.get("description")), 500),
-            "poster": "https://archive.org/services/img/" + urllib.parse.quote(d["identifier"]),
-            "license": lic,
+            print("skip", ident, "no playable file"); continue
+        out.append({
+            "id": "movie-" + slug(ident),
+            "type": "movie",
+            "name": name,
+            "year": year,
+            "desc": clean(one(m.get("description")), 420),
+            "poster": "https://archive.org/services/img/" + urllib.parse.quote(ident),
+            "license": "ملكية عامة — صدر قبل 1929",
             "source": "archive.org",
-            "source_url": "https://archive.org/details/" + urllib.parse.quote(d["identifier"]),
+            "source_url": "https://archive.org/details/" + urllib.parse.quote(ident),
             "stream": stream,
         })
-    return items
+    return out
 
-def channels():
-    chs = get_json("https://iptv-org.github.io/api/channels.json")
+def build_channels():
     sts = get_json("https://iptv-org.github.io/api/streams.json")
-    allow = set(FTA_ALLOW)
-    by_id = {}
-    for c in chs:
-        if not c or not c.get("id") or c.get("is_nsfw") or c.get("closed"):
-            continue
-        if c["id"] not in allow:
-            continue
-        by_id[c["id"]] = c
-    picked = {}
+    by = {}
     for s in sts:
-        if not s or not s.get("channel") or not s.get("url"):
+        cid = s.get("channel")
+        if not cid:
             continue
-        cid = s["channel"]
-        if cid not in by_id or cid in picked:
-            continue
-        url = s["url"]
+        url = s.get("url") or ""
         if not re.search(r"\.m3u8(\?|$)", url, re.I) or not url.startswith("https://"):
             continue
         if s.get("referrer") or s.get("user_agent"):
             continue
-        picked[cid] = s
+        by.setdefault(cid, []).append(url)
     out = []
-    for cid, s in picked.items():
-        c = by_id[cid]
+    for cid, name, hostpart in CHANNELS:
+        pick = ""
+        for url in by.get(cid, []):
+            if hostpart in urllib.parse.urlparse(url).hostname:
+                pick = url
+                break
+        if not pick:
+            print("skip channel", cid, "no official-host stream"); continue
         out.append({
             "id": "ch-" + slug(cid),
             "type": "channel",
-            "name": clean(c.get("name") or cid, 80),
-            "country": c.get("country") or "",
-            "category": ", ".join(c.get("categories") or []),
-            "poster": c.get("logo") or "",
-            "license": "FTA (بث عام مجاني)",
+            "name": name,
+            "country": "",
+            "category": "بث عام مجاني",
+            "poster": "",
+            "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
             "source": "iptv-org",
             "source_url": "https://iptv-org.github.io/",
-            "stream": s["url"],
+            "stream": pick,
         })
     out.sort(key=lambda x: x["name"].lower())
     return out
 
 def main():
-    movies = archive_block("feature_films", "movie", 100, 30)
-    series = archive_block("classic_tv", "series", 100, 20)
-    chans = channels()
+    movies = build_movies()
+    chans = build_channels()
     cat = {
         "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "policy": {
-            "archive.org": "public domain or explicit open license only (PD Mark, CC0, CC BY, CC BY-SA, GFDL)",
-            "iptv-org": "explicit FTA allowlist only; closed/NSFW/pay or unclear channels excluded",
+            "movies": "allowlist فقط: أفلام صدرت قبل 1929 (ملكية عامة) بسنة إصدار متحقق منها من مصدر مستقل",
+            "series": "allowlist فاضي: مفيش مسلسلات متحقق من حقوقها",
+            "channels": "allowlist فقط، وكل ستريم على دومين الهيئة الرسمية أو CDN الخاص بها",
         },
-        "movies": movies, "series": series, "channels": chans,
+        "movies": movies, "series": SERIES, "channels": chans,
     }
     with open("data/catalog.json", "w", encoding="utf-8") as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)
-    print("movies", len(movies), "series", len(series), "channels", len(chans))
+    print("movies", len(movies), "series", len(SERIES), "channels", len(chans))
 
 if __name__ == "__main__":
     main()
