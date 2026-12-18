@@ -7,6 +7,18 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'
 const all = () => (CAT ? CAT.movies.concat(CAT.series, CAT.channels) : []);
 const find = (id) => all().filter((x) => x.id === id)[0];
 
+function licLabel(lic) {
+  const u = String(lic || '').toLowerCase();
+  if (!u) return 'غير محدد';
+  if (u.indexOf('publicdomain/zero') >= 0) return 'CC0 1.0 (ملكية عامة)';
+  if (u.indexOf('publicdomain/mark') >= 0) return 'Public Domain Mark (ملكية عامة)';
+  if (u.indexOf('licenses/by-sa/') >= 0) return 'CC BY-SA';
+  if (u.indexOf('licenses/by/') >= 0) return 'CC BY';
+  if (u.indexOf('gnu.org/licenses/fdl') >= 0) return 'GFDL';
+  if (u.indexOf('fta') >= 0) return 'بث عام مجاني (FTA)';
+  return 'ترخيص مفتوح';
+}
+
 function poster(it, cls) {
   const wrapCls = 'poster' + (cls ? ' ' + cls : '');
   const img = it.poster
@@ -70,11 +82,11 @@ function viewSearch(q) {
 function viewTitle(id) {
   const it = find(id);
   if (!it) return '<div class="empty">الصفحة مش موجودة</div>';
-  const chips = [it.year, it.country, it.category, it.license].filter(Boolean)
-    .map((c) => '<span class="chip">' + esc(c) + '</span>').join('');
+  const chips = [it.year, it.country, it.category].filter(Boolean)
+    .map((c) => '<span class="chip">' + esc(c) + '</span>').join('') + '<span class="chip">' + esc(licLabel(it.license)) + '</span>';
   return '<div class="detail">' + poster(it) + '<div>' +
     '<h1>' + esc(it.name) + '</h1><div class="chips">' + chips + '</div>' +
-    '<p class="meta">المصدر: ' + esc(it.source) + ' · الترخيص: ' + esc(it.license || 'غير محدد') + '</p>' +
+    '<p class="meta">المصدر: ' + esc(it.source) + ' · الترخيص: ' + esc(licLabel(it.license)) + '</p>' +
     '<p class="desc">' + esc(it.desc || '') + '</p>' +
     '<p style="margin-top:22px"><a class="btn" href="#/watch/' + encodeURIComponent(it.id) + '">شاهد الآن</a> ' +
     (it.source_url ? '<a class="btn ghost" style="margin-inline-start:10px" target="_blank" rel="noopener" href="' + esc(it.source_url) + '">صفحة المصدر</a>' : '') +
@@ -86,7 +98,7 @@ function viewWatch(id) {
   if (!it) return '<div class="empty">المحتوى مش موجود</div>';
   return '<h1>' + esc(it.name) + '</h1>' +
     '<div class="player"><video id="v" controls playsinline poster="' + esc(it.poster || '') + '"></video></div>' +
-    '<p class="notice">المصدر: ' + esc(it.source) + ' — الترخيص: ' + esc(it.license || 'غير محدد') + '. لو التشغيل مش شغال، افتح <a target="_blank" rel="noopener" href="' + esc(it.source_url || it.stream) + '">المصدر الأصلي</a>.</p>' +
+    '<p class="notice">المصدر: ' + esc(it.source) + ' — الترخيص: ' + esc(licLabel(it.license)) + '. لو التشغيل مش شغال، افتح <a target="_blank" rel="noopener" href="' + esc(it.source_url || it.stream) + '">المصدر الأصلي</a>.</p>' +
     '<p style="margin-top:18px"><a class="btn ghost" href="#/title/' + encodeURIComponent(it.id) + '">تفاصيل العمل</a></p>';
 }
 
