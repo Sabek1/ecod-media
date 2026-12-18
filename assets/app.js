@@ -72,8 +72,31 @@ function viewHome() {
     rail('قنوات مباشرة', CAT.channels.slice(0, 8), '#/channels');
 }
 
+let F = { genre: '', decade: '' };
+
+function chipsRow(list, active, key) {
+  return '<div class="chips">' + list.map(function (v) {
+    const on = active === v ? ' style="border-color:var(--accent);color:var(--accent)"' : '';
+    return '<button class="chip" data-f="' + key + '" data-v="' + esc(v) + '"' + on + '>' + esc(v || 'الكل') + '</button>';
+  }).join('') + '</div>';
+}
+
+function viewMovies() {
+  const genres = [''].concat(Array.from(new Set(CAT.movies.reduce(function (a, m) { return a.concat(m.genres || []); }, []))).sort());
+  const decades = [''].concat(Array.from(new Set(CAT.movies.map(function (m) { return m.decade || ''; }).filter(Boolean))).sort());
+  const items = CAT.movies.filter(function (m) {
+    const g = !F.genre || (m.genres || []).indexOf(F.genre) >= 0;
+    const d = !F.decade || m.decade === F.decade;
+    return g && d;
+  });
+  return '<h1>أفلام <span class="chip">' + items.length + ' / ' + CAT.movies.length + '</span></h1>' +
+    chipsRow(genres, F.genre, 'genre') + chipsRow(decades, F.decade, 'decade') +
+    grid(items, 'مفيش نتائج بالفلاتر دي');
+}
+
 function viewList(kind, title) {
-  const items = kind === 'movies' ? CAT.movies : kind === 'series' ? CAT.series : CAT.channels;
+  if (kind === 'movies') return viewMovies();
+  const items = kind === 'series' ? CAT.series : CAT.channels;
   return '<h1>' + esc(title) + ' <span class="chip">' + items.length + '</span></h1>' + grid(items, 'مفيش محتوى في القسم ده');
 }
 
@@ -134,6 +157,14 @@ function attachPlayer(it) {
   v.play().catch(function () {});
 }
 
+function hideEmptySections() {
+  if (CAT && !CAT.series.length) {
+    Array.from(document.querySelectorAll('.nav a')).forEach(function (a) {
+      if (a.getAttribute('href') === '#/series') a.style.display = 'none';
+    });
+  }
+}
+
 function setNav(route) {
   navLinks.forEach(function (a) {
     const href = a.getAttribute('href').replace('#', '');
@@ -159,6 +190,13 @@ function render() {
   window.scrollTo(0, 0);
 }
 
+document.addEventListener('click', function (e) {
+  const b = e.target.closest('[data-f]');
+  if (!b) return;
+  F[b.getAttribute('data-f')] = b.getAttribute('data-v');
+  render();
+});
+
 document.getElementById('searchForm').addEventListener('submit', function (e) {
   e.preventDefault();
   const q = document.getElementById('q').value.trim();
@@ -169,6 +207,7 @@ fetch('data/catalog.json', { cache: 'no-cache' })
   .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then(function (d) {
     CAT = { movies: d.movies || [], series: d.series || [], channels: d.channels || [] };
+    hideEmptySections();
     render();
     window.addEventListener('hashchange', render);
   })
