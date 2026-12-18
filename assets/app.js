@@ -55,9 +55,9 @@ function viewHome() {
       '<p>' + esc((f.desc || '').slice(0, 220) || 'مشاهدة مباشرة من مصادر مفتوحة.') + '</p>' +
       '<a class="btn" href="#/watch/' + encodeURIComponent(f.id) + '">شاهد الآن</a>' +
     '</div><div class="side"><h3>إيه اللي في الموقع</h3><ul>' +
-      '<li>' + CAT.movies.length + ' فيلم من الملكية العامة</li>' +
-      '<li>' + CAT.series.length + ' مسلسل كلاسيكي</li>' +
-      '<li>' + CAT.channels.length + ' قناة بث عام مجاني</li>' +
+      (CAT.movies.length ? '<li>' + CAT.movies.length + ' فيلم من الملكية العامة</li>' : '') +
+      (CAT.series.length ? '<li>' + CAT.series.length + ' مسلسل كلاسيكي</li>' : '') +
+      (CAT.channels.length ? '<li>' + CAT.channels.length + ' قناة بث عام مجاني</li>' : '') +
       '<li>مشاهدة من غير تسجيل</li>' +
     '</ul></div></section>'
   ) : '';
