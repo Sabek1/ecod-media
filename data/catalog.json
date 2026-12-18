@@ -1,9 +1,10 @@
 {
- "generated": "2026-12-18T13:50:59Z",
+ "generated": "2026-12-18T21:41:21Z",
  "policy": {
   "movies": "allowlist فقط: أفلام صدرت قبل 1929 (ملكية عامة) بسنة إصدار متحقق منها من مصدر مستقل",
   "series": "allowlist فاضي: مفيش مسلسلات متحقق من حقوقها",
-  "channels": "allowlist فقط، وكل ستريم على دومين الهيئة الرسمية أو CDN الخاص بها"
+  "channels": "allowlist فقط، وكل ستريم على دومين الهيئة الرسمية أو CDN الخاص بها",
+  "embed": "مفيش توثيق embed لأي قناة، فكل القنوات link-only (بلاير الموقع للأفلام بس)"
  },
  "movies": [
   {
@@ -17,18 +18,6 @@
    "source": "archive.org",
    "source_url": "https://archive.org/details/the-cabinet-of-dr.-caligari-1920-by-robert-wiene",
    "stream": "https://archive.org/download/the-cabinet-of-dr.-caligari-1920-by-robert-wiene/The.Cabinet.Of.Dr..Caligari.1920.1080p.BluRay.x264.AAC5.1-%5BYTS.MX%5D.mp4"
-  },
-  {
-   "id": "movie-haxan1922",
-   "type": "movie",
-   "name": "Häxan",
-   "year": "1922",
-   "desc": "Witch craft Through The Ages. A Very Graphic Film an excellent one for all of the insane trolls out there to feast their eyes on and absorb every minute of it , Then the trolls will hopefully seek treatment for their illnesses and get the meds and laxatives, and learn how to clean themselves up after a humongous mess in the morning. This one is for the trolls folks, It may be to graphic for any sane person to watch ,",
-   "poster": "https://archive.org/services/img/Haxan1922",
-   "license": "ملكية عامة — صدر قبل 1929",
-   "source": "archive.org",
-   "source_url": "https://archive.org/details/Haxan1922",
-   "stream": "https://archive.org/download/Haxan1922/Haxan%20%281922%29.mp4"
   },
   {
    "id": "movie-nosferatusilent",
@@ -55,18 +44,6 @@
    "stream": "https://archive.org/download/silent-nanook-of-the-north/Nanook%20of%20the%20North.mp4"
   },
   {
-   "id": "movie-safety-last-1923",
-   "type": "movie",
-   "name": "Safety Last!",
-   "year": "1923",
-   "desc": "The comic genius of silent star Harold Lloyd is eternal. Chaplin is the sweet innocent, Keaton the stoic outsider, but Lloyd—the modern guy striving for success—is us. And with its torrent of perfectly executed gags and astonishing stunts, Safety Last! is the perfect introduction to him. Lloyd plays a small-town bumpkin trying to make it in the big city, who finds employment as a lowly department-store clerk. He come",
-   "poster": "https://archive.org/services/img/safety-last-1923",
-   "license": "ملكية عامة — صدر قبل 1929",
-   "source": "archive.org",
-   "source_url": "https://archive.org/details/safety-last-1923",
-   "stream": "https://archive.org/download/safety-last-1923/safety%20last%201923.mp4"
-  },
-  {
    "id": "movie-silent-sherlock-jr",
    "type": "movie",
    "name": "Sherlock Jr.",
@@ -79,18 +56,6 @@
    "stream": "https://archive.org/download/silent-sherlock-jr-/Sherlock%20Jr..mp4"
   },
   {
-   "id": "movie-greed-1924-ld",
-   "type": "movie",
-   "name": "Greed",
-   "year": "1924",
-   "desc": "Rip of the 1990 Laserdisc release.",
-   "poster": "https://archive.org/services/img/greed-1924-ld",
-   "license": "ملكية عامة — صدر قبل 1929",
-   "source": "archive.org",
-   "source_url": "https://archive.org/details/greed-1924-ld",
-   "stream": "https://archive.org/download/greed-1924-ld/Greed_1924_LD.mp4"
-  },
-  {
    "id": "movie-the-navigator-1924-by-donald-crisp-and-buster-keaton",
    "type": "movie",
    "name": "The Navigator",
@@ -101,18 +66,6 @@
    "source": "archive.org",
    "source_url": "https://archive.org/details/the-navigator-1924-by-donald-crisp-and-buster-keaton",
    "stream": "https://archive.org/download/the-navigator-1924-by-donald-crisp-and-buster-keaton/The.Navigator.1924.1080p.BluRay.x264-%5BYTS.AM%5D.mp4"
-  },
-  {
-   "id": "movie-the-phantom-of-the-opera-1925-tmdb964",
-   "type": "movie",
-   "name": "The Phantom of the Opera",
-   "year": "1925",
-   "desc": "The deformed Phantom who haunts the Paris Opera House causes murder and mayhem in an attempt to make the woman he loves a star. Public domain in the United States — released 1925, more than 95 years ago. US copyright term for works from this era has fully expired; no renewal exceptions apply. Resolution: 1440x1080",
-   "poster": "https://archive.org/services/img/the-phantom-of-the-opera-1925-tmdb964",
-   "license": "ملكية عامة — صدر قبل 1929",
-   "source": "archive.org",
-   "source_url": "https://archive.org/details/the-phantom-of-the-opera-1925-tmdb964",
-   "stream": "https://archive.org/download/the-phantom-of-the-opera-1925-tmdb964/The%20Phantom%20of%20the%20Opera%20%281925%29.mp4"
   },
   {
    "id": "movie-silent-battleship-potemkin",
@@ -139,30 +92,6 @@
    "stream": "https://archive.org/download/the-lost-world-1925/The%20Lost%20World%20%281925%29.ia.mp4"
   },
   {
-   "id": "movie-ben-hur-a-tale-of-the-christ-1925",
-   "type": "movie",
-   "name": "Ben-Hur: A Tale of the Christ",
-   "year": "1925",
-   "desc": "BEN-HUR (Ben-Hur: A Tale of the Christ, 1925) (Filme Completo / Legendado em Português) Data de Lançamento: 30 December 1925 » SINOPSE: Os amigos de infância Judah Ben-Hur e Messala encontram-se novamente quando adultos. Messala é um oficial romano e Ben-Hur é um israelita conquistado. Um mal-entendido durante um desfile romano faz com que Ben-Hur seja escravizado pelo agora ex-amigo e veja sua família humilhada. Est",
-   "poster": "https://archive.org/services/img/ben-hur-a-tale-of-the-christ-1925",
-   "license": "ملكية عامة — صدر قبل 1929",
-   "source": "archive.org",
-   "source_url": "https://archive.org/details/ben-hur-a-tale-of-the-christ-1925",
-   "stream": "https://archive.org/download/ben-hur-a-tale-of-the-christ-1925/Ben-Hur%20A%20Tale%20of%20the%20Christ%20%281925%29.m4v"
-  },
-  {
-   "id": "movie-the-big-parade-1925-202505",
-   "type": "movie",
-   "name": "The Big Parade",
-   "year": "1925",
-   "desc": "I've been researching newly public domain films from 1929 and earlier, so I'm uploading the best possible copies that I can find. The war epic that is thought to have inspired all-time-great films such as All Quiet on the Western Front, The Big Parade was praised in its time for realistically depicting war and its consequences. It is still thought of as one of the greatest films about World War I, and was a massive b",
-   "poster": "https://archive.org/services/img/the-big-parade-1925_202505",
-   "license": "ملكية عامة — صدر قبل 1929",
-   "source": "archive.org",
-   "source_url": "https://archive.org/details/the-big-parade-1925_202505",
-   "stream": "https://archive.org/download/the-big-parade-1925_202505/The%20Big%20Parade%201925.mp4"
-  },
-  {
    "id": "movie-thegeneral720p1926",
    "type": "movie",
    "name": "The General",
@@ -175,18 +104,6 @@
    "stream": "https://archive.org/download/TheGeneral720p1926/TheGeneral720p.mp4"
   },
   {
-   "id": "movie-metropolis-1927-4-k-u-rnemls-bwry",
-   "type": "movie",
-   "name": "Metropolis",
-   "year": "1927",
-   "desc": "Public Domain",
-   "poster": "https://archive.org/services/img/metropolis-1927-4-k-u-rnemls-bwry",
-   "license": "ملكية عامة — صدر قبل 1929",
-   "source": "archive.org",
-   "source_url": "https://archive.org/details/metropolis-1927-4-k-u-rnemls-bwry",
-   "stream": "https://archive.org/download/metropolis-1927-4-k-u-rnemls-bwry/Metropolis%20%281927%29%204K%20%5BuRNEmlsBWRY%5D.mp4"
-  },
-  {
    "id": "movie-the-jazz-singer-1927",
    "type": "movie",
    "name": "The Jazz Singer",
@@ -197,18 +114,6 @@
    "source": "archive.org",
    "source_url": "https://archive.org/details/the-jazz-singer-1927",
    "stream": "https://archive.org/download/the-jazz-singer-1927/The%20Jazz%20Singer%20%281927%29.mp4"
-  },
-  {
-   "id": "movie-thecrowd1928",
-   "type": "movie",
-   "name": "The Crowd",
-   "year": "1928",
-   "desc": "King Vidor's 1928 silent masterpiece about the American Dream, sourced from a TCM SD copy found online since it lacks a decent physical home-video release besides a dated VHS/Laserdisc and some bootleg DVDs . It features Carl Davis (R.I.P.) 1981 music score. If it gets taken down without any physical media announcement made priorly, it'll prove my point that WB has left it's silent catalogue as Hollywood had it with ",
-   "poster": "https://archive.org/services/img/TheCrowd1928",
-   "license": "ملكية عامة — صدر قبل 1929",
-   "source": "archive.org",
-   "source_url": "https://archive.org/details/TheCrowd1928",
-   "stream": "https://archive.org/download/TheCrowd1928/The%20Crowd%20%281928%29.mp4"
   },
   {
    "id": "movie-steamboat-bill-jr-1928-by-buster-keaton",
@@ -234,32 +139,10 @@
    "poster": "",
    "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
    "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
+   "source_url": "https://www.abc.net.au/news/newschannel/",
+   "official_url": "https://www.abc.net.au/news/newschannel/",
+   "embed": "link",
    "stream": "https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8"
-  },
-  {
-   "id": "ch-alarabiyaenglish-sa",
-   "type": "channel",
-   "name": "Al Arabiya English",
-   "country": "",
-   "category": "بث عام مجاني",
-   "poster": "",
-   "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
-   "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
-   "stream": "https://live.alarabiya.net/alarabiapublish/english/playlist_dvr.m3u8"
-  },
-  {
-   "id": "ch-alhadath-sa",
-   "type": "channel",
-   "name": "Al Hadath",
-   "country": "",
-   "category": "بث عام مجاني",
-   "poster": "",
-   "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
-   "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
-   "stream": "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8"
   },
   {
    "id": "ch-aljazeeramubasher-qa",
@@ -270,7 +153,9 @@
    "poster": "",
    "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
    "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
+   "source_url": "https://www.aljazeera.net/video/live",
+   "official_url": "https://www.aljazeera.net/video/live",
+   "embed": "link",
    "stream": "https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8"
   },
   {
@@ -282,7 +167,9 @@
    "poster": "",
    "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
    "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
+   "source_url": "https://www.arte.tv/en/",
+   "official_url": "https://www.arte.tv/en/",
+   "embed": "link",
    "stream": "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/index.m3u8"
   },
   {
@@ -294,7 +181,9 @@
    "poster": "",
    "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
    "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
+   "source_url": "https://www.dw.com/",
+   "official_url": "https://www.dw.com/",
+   "embed": "link",
    "stream": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8"
   },
   {
@@ -306,32 +195,10 @@
    "poster": "",
    "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
    "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
+   "source_url": "https://www.euronews.com/",
+   "official_url": "https://www.euronews.com/",
+   "embed": "link",
    "stream": "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8"
-  },
-  {
-   "id": "ch-jordantv-jo",
-   "type": "channel",
-   "name": "Jordan TV",
-   "country": "",
-   "category": "بث عام مجاني",
-   "poster": "",
-   "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
-   "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
-   "stream": "https://jrtv-live.ercdn.net/jordanhd/jordanhd.m3u8"
-  },
-  {
-   "id": "ch-kan11-il",
-   "type": "channel",
-   "name": "Kan 11",
-   "country": "",
-   "category": "بث عام مجاني",
-   "poster": "",
-   "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
-   "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
-   "stream": "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/kan11/live.livx/playlist.m3u8"
   },
   {
    "id": "ch-nhkworldjapan-jp",
@@ -342,7 +209,9 @@
    "poster": "",
    "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
    "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
+   "source_url": "https://www3.nhk.or.jp/nhkworld/en/live/",
+   "official_url": "https://www3.nhk.or.jp/nhkworld/en/live/",
+   "embed": "link",
    "stream": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8"
   },
   {
@@ -354,32 +223,10 @@
    "poster": "",
    "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
    "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
+   "source_url": "https://tv.nrk.no/",
+   "official_url": "https://tv.nrk.no/",
+   "embed": "link",
    "stream": "https://nrk-live-no.akamaized.net/nrk1/muxed.m3u8"
-  },
-  {
-   "id": "ch-pbs-us",
-   "type": "channel",
-   "name": "PBS",
-   "country": "",
-   "category": "بث عام مجاني",
-   "poster": "",
-   "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
-   "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
-   "stream": "https://pbs.lls.cdn.pbs.org/est/index.m3u8"
-  },
-  {
-   "id": "ch-skynewsarabia-ae",
-   "type": "channel",
-   "name": "Sky News Arabia",
-   "country": "",
-   "category": "بث عام مجاني",
-   "poster": "",
-   "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
-   "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
-   "stream": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8"
   },
   {
    "id": "ch-svt1-se",
@@ -390,7 +237,9 @@
    "poster": "",
    "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
    "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
+   "source_url": "https://www.svtplay.se/kanaler",
+   "official_url": "https://www.svtplay.se/kanaler",
+   "embed": "link",
    "stream": "https://svt-live-channel.akamaized.net/l4/se/svt1/master-fmp4.m3u8?defaultSubLang=1&format=hls"
   },
   {
@@ -402,7 +251,9 @@
    "poster": "",
    "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
    "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
+   "source_url": "https://www.svtplay.se/kanaler",
+   "official_url": "https://www.svtplay.se/kanaler",
+   "embed": "link",
    "stream": "https://svt-live-channel.akamaized.net/l6/se/svt2/master-fmp4.m3u8?defaultSubLang=1&format=hls"
   },
   {
@@ -414,7 +265,9 @@
    "poster": "",
    "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
    "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
+   "source_url": "https://www.trtarabi.com/",
+   "official_url": "https://www.trtarabi.com/",
+   "embed": "link",
    "stream": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8"
   },
   {
@@ -426,7 +279,9 @@
    "poster": "",
    "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
    "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
+   "source_url": "https://www.rtve.es/play/videos/directo/",
+   "official_url": "https://www.rtve.es/play/videos/directo/",
+   "embed": "link",
    "stream": "https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/tvei_eu_main_1080.m3u8"
   },
   {
@@ -438,7 +293,9 @@
    "poster": "",
    "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
    "source": "iptv-org",
-   "source_url": "https://iptv-org.github.io/",
+   "source_url": "https://www.zdf.de/live-tv",
+   "official_url": "https://www.zdf.de/live-tv",
+   "embed": "link",
    "stream": "https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8"
   }
  ]
