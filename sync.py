@@ -16,22 +16,14 @@ UA = "ecod-media-sync/1.0 (+static site)"
 # (archive.org identifier, الاسم المعروض, سنة الإصدار المتحقق منها)
 MOVIES = [
     ("the-cabinet-of-dr.-caligari-1920-by-robert-wiene", "The Cabinet of Dr. Caligari", "1920"),
-    ("Haxan1922", "Häxan", "1922"),
     ("NosferatuSilent", "Nosferatu", "1922"),
     ("silent-nanook-of-the-north", "Nanook of the North", "1922"),
-    ("safety-last-1923", "Safety Last!", "1923"),
     ("silent-sherlock-jr-", "Sherlock Jr.", "1924"),
-    ("greed-1924-ld", "Greed", "1924"),
     ("the-navigator-1924-by-donald-crisp-and-buster-keaton", "The Navigator", "1924"),
-    ("the-phantom-of-the-opera-1925-tmdb964", "The Phantom of the Opera", "1925"),
     ("silent-battleship-potemkin", "Battleship Potemkin", "1925"),
     ("the-lost-world-1925", "The Lost World", "1925"),
-    ("ben-hur-a-tale-of-the-christ-1925", "Ben-Hur: A Tale of the Christ", "1925"),
-    ("the-big-parade-1925_202505", "The Big Parade", "1925"),
     ("TheGeneral720p1926", "The General", "1926"),
-    ("metropolis-1927-4-k-u-rnemls-bwry", "Metropolis", "1927"),
     ("the-jazz-singer-1927", "The Jazz Singer", "1927"),
-    ("TheCrowd1928", "The Crowd", "1928"),
     ("steamboat-bill-jr.-1928-by-buster-keaton", "Steamboat Bill, Jr.", "1928"),
 ]
 
@@ -39,25 +31,22 @@ MOVIES = [
 SERIES = []
 
 # (iptv-org channel id, الاسم المعروض, جزء من دومين الهيئة الرسمي)
+# (iptv-org channel id, الاسم, جزء من دومين الهيئة, صفحة الهيئة الرسمية المتحقق منها)
+# embed: "link" معناها إن مفيش توثيق رسمي يسمح بالـembed، فالقناة بتظهر بزرار للموقع الرسمي
+# ومش بتتشغّل جوه البلاير. مفيش قناة عندها توثيق embed لحد الآن.
 CHANNELS = [
-    ("AlJazeeraMubasher.qa", "Al Jazeera Mubasher", "getaj.net"),
-    ("DW.de", "DW", "dwamdstream"),
-    ("EuronewsEnglish.fr", "Euronews English", "cdn-euronews"),
-    ("TRTArabi.tr", "TRT Arabi", "trt.com.tr"),
-    ("NHKWorldJapan.jp", "NHK World-Japan", "nhkworld.jp"),
-    ("SkyNewsArabia.ae", "Sky News Arabia", "skynewsarabia.com"),
-    ("AlArabiyaEnglish.sa", "Al Arabiya English", "alarabiya.net"),
-    ("AlHadath.sa", "Al Hadath", "alarabiya.net"),
-    ("PBS.us", "PBS", "pbs.org"),
-    ("SVT1.se", "SVT1", "svt-live-channel"),
-    ("SVT2.se", "SVT2", "svt-live-channel"),
-    ("NRK1.no", "NRK1", "nrk-live-no"),
-    ("ZDF.de", "ZDF", "zdf-hls"),
-    ("arte.de", "arte", "artesimulcast"),
-    ("TVEInternacionalEurope.es", "TVE Internacional Europe", "rtve.es"),
-    ("Kan11.il", "Kan 11", "kancdn"),
-    ("JordanTV.jo", "Jordan TV", "jrtv-live"),
-    ("ABCNews.au", "ABC News (Australia)", "abc-news-dmd-streams"),
+    ("AlJazeeraMubasher.qa", "Al Jazeera Mubasher", "getaj.net", "https://www.aljazeera.net/video/live"),
+    ("DW.de", "DW", "dwamdstream", "https://www.dw.com/"),
+    ("EuronewsEnglish.fr", "Euronews English", "cdn-euronews", "https://www.euronews.com/"),
+    ("TRTArabi.tr", "TRT Arabi", "trt.com.tr", "https://www.trtarabi.com/"),
+    ("NHKWorldJapan.jp", "NHK World-Japan", "nhkworld.jp", "https://www3.nhk.or.jp/nhkworld/en/live/"),
+    ("SVT1.se", "SVT1", "svt-live-channel", "https://www.svtplay.se/kanaler"),
+    ("SVT2.se", "SVT2", "svt-live-channel", "https://www.svtplay.se/kanaler"),
+    ("NRK1.no", "NRK1", "nrk-live-no", "https://tv.nrk.no/"),
+    ("ZDF.de", "ZDF", "zdf-hls", "https://www.zdf.de/live-tv"),
+    ("arte.de", "arte", "artesimulcast", "https://www.arte.tv/en/"),
+    ("TVEInternacionalEurope.es", "TVE Internacional Europe", "rtve.es", "https://www.rtve.es/play/videos/directo/"),
+    ("ABCNews.au", "ABC News (Australia)", "abc-news-dmd-streams", "https://www.abc.net.au/news/newschannel/"),
 ]
 
 def get_json(url, tries=3):
@@ -131,7 +120,7 @@ def build_channels():
             continue
         by.setdefault(cid, []).append(url)
     out = []
-    for cid, name, hostpart in CHANNELS:
+    for cid, name, hostpart, official in CHANNELS:
         pick = ""
         for url in by.get(cid, []):
             if hostpart in urllib.parse.urlparse(url).hostname:
@@ -148,7 +137,9 @@ def build_channels():
             "poster": "",
             "license": "بث عام مجاني (FTA) — ستريم الهيئة الرسمي",
             "source": "iptv-org",
-            "source_url": "https://iptv-org.github.io/",
+            "source_url": official,
+            "official_url": official,
+            "embed": "link",
             "stream": pick,
         })
     out.sort(key=lambda x: x["name"].lower())
@@ -163,6 +154,7 @@ def main():
             "movies": "allowlist فقط: أفلام صدرت قبل 1929 (ملكية عامة) بسنة إصدار متحقق منها من مصدر مستقل",
             "series": "allowlist فاضي: مفيش مسلسلات متحقق من حقوقها",
             "channels": "allowlist فقط، وكل ستريم على دومين الهيئة الرسمية أو CDN الخاص بها",
+            "embed": "مفيش توثيق embed لأي قناة، فكل القنوات link-only (بلاير الموقع للأفلام بس)",
         },
         "movies": movies, "series": SERIES, "channels": chans,
     }
