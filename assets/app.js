@@ -28,11 +28,16 @@ function poster(it, cls) {
   return '<div class="' + wrapCls + '">' + img + ph + '</div>';
 }
 
+function linkOnly(it) { return it.type === 'channel' && it.embed !== 'allowed'; }
+
 function card(it) {
+  const lo = linkOnly(it);
   const sub = it.type === 'channel'
-    ? (it.country || '') + (it.category ? ' · ' + it.category : '')
+    ? (lo ? 'الموقع الرسمي' : (it.country || '')) + (it.category ? ' · ' + it.category : '')
     : (it.year || '') + (it.source ? ' · ' + it.source : '');
-  return '<a class="card' + (it.type === 'channel' ? ' chan' : '') + '" href="#/title/' + encodeURIComponent(it.id) + '">' +
+  const href = lo ? esc(it.official_url || it.source_url || '#') : ('#/title/' + encodeURIComponent(it.id));
+  const extra = lo ? ' target="_blank" rel="noopener"' : '';
+  return '<a class="card' + (it.type === 'channel' ? ' chan' : '') + '" href="' + href + '"' + extra + '>' +
     poster(it) + '<div class="body"><div class="name">' + esc(it.name) + '</div><div class="sub">' + esc(sub) + '</div></div></a>';
 }
 
@@ -88,7 +93,9 @@ function viewTitle(id) {
     '<h1>' + esc(it.name) + '</h1><div class="chips">' + chips + '</div>' +
     '<p class="meta">المصدر: ' + esc(it.source) + ' · الترخيص: ' + esc(licLabel(it.license)) + '</p>' +
     '<p class="desc">' + esc(it.desc || '') + '</p>' +
-    '<p style="margin-top:22px"><a class="btn" href="#/watch/' + encodeURIComponent(it.id) + '">شاهد الآن</a> ' +
+    '<p style="margin-top:22px">' + (linkOnly(it)
+      ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(it.official_url || it.source_url) + '">شوف على الموقع الرسمي</a> '
+      : '<a class="btn" href="#/watch/' + encodeURIComponent(it.id) + '">شاهد الآن</a> ') +
     (it.source_url ? '<a class="btn ghost" style="margin-inline-start:10px" target="_blank" rel="noopener" href="' + esc(it.source_url) + '">صفحة المصدر</a>' : '') +
     '</p></div></div>';
 }
@@ -96,6 +103,12 @@ function viewTitle(id) {
 function viewWatch(id) {
   const it = find(id);
   if (!it) return '<div class="empty">المحتوى مش موجود</div>';
+  if (linkOnly(it)) {
+    return '<h1>' + esc(it.name) + '</h1>' +
+      '<div class="notice">القناة دي مش بتتشغّل جوه بلاير الموقع. الهيئة مش ناشرة توثيق بيسمح بالـembed، ' +
+      'فالمشاهدة من الموقع الرسمي مباشرة.</div>' +
+      '<p style="margin-top:20px"><a class="btn" target="_blank" rel="noopener" href="' + esc(it.official_url || it.source_url) + '">شوف على الموقع الرسمي</a></p>';
+  }
   return '<h1>' + esc(it.name) + '</h1>' +
     '<div class="player"><video id="v" controls playsinline poster="' + esc(it.poster || '') + '"></video></div>' +
     '<p class="notice">المصدر: ' + esc(it.source) + ' — الترخيص: ' + esc(licLabel(it.license)) + '. لو التشغيل مش شغال، افتح <a target="_blank" rel="noopener" href="' + esc(it.source_url || it.stream) + '">المصدر الأصلي</a>.</p>' +
