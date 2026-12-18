@@ -24,7 +24,7 @@ function poster(it, cls) {
   const img = it.poster
     ? '<img loading="lazy" src="' + esc(it.poster) + '" alt="' + esc(it.name) + '" onerror="this.style.display=\'none\'">'
     : '';
-  const ph = '<div class="ph">' + esc(it.name) + '</div>';
+  const ph = it.type === 'channel' ? '<div class="ph">بث مباشر</div>' : '<div class="ph">' + esc(it.name) + '</div>';
   return '<div class="' + wrapCls + '">' + img + ph + '</div>';
 }
 
